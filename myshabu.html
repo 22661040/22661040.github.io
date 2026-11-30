@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Shabu | Shabu Archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-myshabu">
+
+  <!-- 공통 헤더 -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      Shabu Archive
+      <span lang="ja">しゃぶしゃぶ</span>
+    </a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="index.html">MAIN</a>
+      <a href="howto.html">HOW TO</a>
+      <a href="myshabu.html" class="active" aria-current="page">MY SHABU</a>
+    </nav>
+  </header>
+
+  <main class="maker">
+
+    <!-- 1. 페이지 제목 -->
+    <div class="maker-title">
+      <h1>Make Your Own Shabu</h1>
+      <p>육수와 재료, 소스를 골라 나만의 샤브샤브를 만들어 보세요.</p>
+    </div>
+
+    <!--
+      JavaScript 없이 동작하는 원리
+      1) 체크박스(input)가 먼저 나오고,
+      2) 그 뒤에 냄비와 재료 버튼(.stage)이 나옵니다.
+      3) CSS의  #id:checked ~ .stage  선택자가 체크 상태에 따라 화면을 바꿉니다.
+      ※ input의 위치를 .stage 뒤로 옮기면 동작하지 않습니다.
+    -->
+    <form class="shabu" autocomplete="off">
+
+      <!-- 육수: radio라서 하나만 선택됩니다 -->
+      <input type="radio" name="broth" id="broth-kombu" class="broth" aria-label="다시마 육수 선택" checked>
+      <input type="radio" name="broth" id="broth-spicy" class="broth" aria-label="얼큰 육수 선택">
+      <input type="radio" name="broth" id="broth-soy"   class="broth" aria-label="두유 육수 선택">
+
+      <!-- 재료 -->
+      <input type="checkbox" id="beef"     class="pick" aria-label="우삼겹 담기">
+      <input type="checkbox" id="bokchoy"  class="pick" aria-label="청경채 담기">
+      <input type="checkbox" id="shiitake" class="pick" aria-label="표고버섯 담기">
+      <input type="checkbox" id="enoki"    class="pick" aria-label="팽이버섯 담기">
+      <input type="checkbox" id="tofu"     class="pick" aria-label="두부 담기">
+
+      <!-- 소스: 여러 개 선택할 수 있습니다 -->
+      <input type="checkbox" id="sauce-ponzu"  class="sauce" aria-label="폰즈소스 담기">
+      <input type="checkbox" id="sauce-sesame" class="sauce" aria-label="참깨소스 담기">
+      <input type="checkbox" id="sauce-chili"  class="sauce" aria-label="칠리소스 담기">
+
+      <input type="checkbox" id="done"     aria-label="샤브샤브 완성하기">
+
+      <div class="stage">
+
+        <!-- 2. 육수 선택 (냄비 왼쪽) -->
+        <div class="side side-broth">
+          <h2>육수</h2>
+          <p>하나를 고르세요</p>
+            <label class="option" for="broth-kombu">
+              <img src="images/broth-kombu.svg" alt="">
+              <span class="choice-name">다시마 육수</span>
+              <span class="option-state"></span>
+            </label>
+            <label class="option" for="broth-spicy">
+              <img src="images/broth-spicy.svg" alt="">
+              <span class="choice-name">얼큰 육수</span>
+              <span class="option-state"></span>
+            </label>
+            <label class="option" for="broth-soy">
+              <img src="images/broth-soy.svg" alt="">
+              <span class="choice-name">두유 육수</span>
+              <span class="option-state"></span>
+            </label>
+        </div>
+
+        <!-- 3. 냄비 영역 -->
+        <div class="pot-area">
+          <div class="pot">
+            <img class="pot-image" src="images/pot.svg" alt="육수가 담긴 샤브샤브 냄비">
+            <!-- 선택한 육수에 따라 겹쳐 보이는 냄비 -->
+            <img class="pot-broth pot-spicy" src="images/pot-spicy.svg" alt="">
+            <img class="pot-broth pot-soy" src="images/pot-soy.svg" alt="">
+
+            <!-- 냄비 옆 소스 그릇 (체크하면 나타납니다) -->
+            <img class="dish dish-ponzu" src="images/sauce-ponzu.svg" alt="">
+            <img class="dish dish-sesame" src="images/sauce-sesame.svg" alt="">
+            <img class="dish dish-chili" src="images/sauce-chili.svg" alt="">
+
+            <!-- 냄비 속 재료 (체크하면 나타납니다) -->
+            <div class="in-pot in-beef"><img src="images/beef.svg" alt=""></div>
+            <div class="in-pot in-bokchoy"><img src="images/bokchoy.svg" alt=""></div>
+            <div class="in-pot in-shiitake"><img src="images/shiitake.svg" alt=""></div>
+            <div class="in-pot in-enoki"><img src="images/enoki.svg" alt=""></div>
+            <div class="in-pot in-tofu"><img src="images/tofu.svg" alt=""></div>
+
+            <!-- 끓는 거품과 김 -->
+            <div class="bubbles" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="steam" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 소스 선택 (냄비 오른쪽) -->
+        <div class="side side-sauce">
+          <h2>소스</h2>
+          <p>여러 개 가능해요</p>
+            <label class="option" for="sauce-ponzu">
+              <img src="images/sauce-ponzu.svg" alt="">
+              <span class="choice-name">폰즈소스</span>
+              <span class="option-state"></span>
+            </label>
+            <label class="option" for="sauce-sesame">
+              <img src="images/sauce-sesame.svg" alt="">
+              <span class="choice-name">참깨소스</span>
+              <span class="option-state"></span>
+            </label>
+            <label class="option" for="sauce-chili">
+              <img src="images/sauce-chili.svg" alt="">
+              <span class="choice-name">칠리소스</span>
+              <span class="option-state"></span>
+            </label>
+        </div>
+
+        <!-- 5. 재료 선택 영역 -->
+        <div class="picker">
+          <div class="status">
+            <p class="hint">아래 재료를 누르면 냄비에 담깁니다.</p>
+            <p class="count">담은 재료 </p>
+          </div>
+
+          <div class="choices">
+            <label class="choice" for="beef">
+              <img src="images/beef.svg" alt="">
+              <span class="choice-name">우삼겹</span>
+              <span class="choice-state"></span>
+            </label>
+            <label class="choice" for="bokchoy">
+              <img src="images/bokchoy.svg" alt="">
+              <span class="choice-name">청경채</span>
+              <span class="choice-state"></span>
+            </label>
+            <label class="choice" for="shiitake">
+              <img src="images/shiitake.svg" alt="">
+              <span class="choice-name">표고버섯</span>
+              <span class="choice-state"></span>
+            </label>
+            <label class="choice" for="enoki">
+              <img src="images/enoki.svg" alt="">
+              <span class="choice-name">팽이버섯</span>
+              <span class="choice-state"></span>
+            </label>
+            <label class="choice" for="tofu">
+              <img src="images/tofu.svg" alt="">
+              <span class="choice-name">두부</span>
+              <span class="choice-state"></span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <!-- type="reset" : HTML 기본 기능으로 모든 체크를 해제합니다 -->
+            <button type="reset" class="button button-line">처음 상태로</button>
+            <label class="button button-done" for="done">샤브샤브 완성하기</label>
+          </div>
+        </div>
+
+        <!-- 6. 완성 화면 ('완성하기'를 누르면 나타납니다) -->
+        <div class="result">
+          <h2>나만의 샤브샤브가 완성되었어요</h2>
+          <dl>
+            <div>
+              <dt>육수</dt>
+              <dd class="r-broth-kombu">다시마 육수</dd>
+              <dd class="r-broth-spicy">얼큰 육수</dd>
+              <dd class="r-broth-soy">두유 육수</dd>
+            </div>
+            <div>
+              <dt>재료</dt>
+              <dd class="r-beef">우삼겹</dd>
+              <dd class="r-bokchoy">청경채</dd>
+              <dd class="r-shiitake">표고버섯</dd>
+              <dd class="r-enoki">팽이버섯</dd>
+              <dd class="r-tofu">두부</dd>
+            </div>
+            <div>
+              <dt>소스</dt>
+              <dd class="no-sauce">선택 안 함</dd>
+              <dd class="r-sauce-ponzu">폰즈소스</dd>
+              <dd class="r-sauce-sesame">참깨소스</dd>
+              <dd class="r-sauce-chili">칠리소스</dd>
+            </div>
+          </dl>
+          <p class="full-set">다섯 가지 재료를 모두 담은 든든한 한 냄비입니다.</p>
+          <div class="actions">
+            <label class="button button-line" for="done">선택 바꾸기</label>
+            <button type="reset" class="button">처음부터 다시 만들기</button>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-logo" href="index.html">Shabu Archive</a>
+        <p>샤브샤브의 역사와 재료, 조리법을 기록하는 작은 아카이브입니다.</p>
+      </div>
+      <nav class="footer-nav" aria-label="하단 메뉴">
+        <a href="index.html">MAIN</a>
+        <a href="howto.html">HOW TO</a>
+        <a href="myshabu.html">MY SHABU</a>
+      </nav>
+    </div>
+    <p class="wrap copyright">© 2026 Shabu Archive</p>
+  </footer>
+
+</body>
+</html>

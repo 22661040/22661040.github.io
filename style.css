@@ -1,0 +1,1393 @@
+@charset "UTF-8";
+
+/* =====================================================
+   Shabu Archive - 공통 스타일시트
+   목차
+   1. 색상·글꼴 설정
+   2. 기본 설정과 공통 요소
+   3. 헤더 / 푸터
+   4. MAIN 페이지
+   5. HOW TO 페이지
+   6. MY SHABU 페이지
+   7. 애니메이션
+   ===================================================== */
+
+
+/* ---------- 1. 색상·글꼴 설정 (여기만 바꿔도 전체가 바뀝니다) ---------- */
+:root {
+  --ivory: #f3eee1;
+  --beige: #e3d6bd;
+  --brown: #5b3d2a;
+  --green: #263a2d;
+  --ink: #261e18;
+  --red: #96402a;
+  --white: #fffaf0;
+  --line: rgba(91, 61, 42, 0.28);
+
+  /* 영문 제목 */
+  --font-title: "Didot", "Bodoni 72", "Bodoni MT", Georgia, "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+  /* 한글 제목 */
+  --font-serif: "Nanum Myeongjo", "AppleMyungjo", "Noto Serif KR", "Batang", serif;
+  /* 본문 */
+  --font-body: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 일본어 */
+  --font-jp: "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
+
+  --header-height: 76px;
+}
+
+
+/* ---------- 2. 기본 설정과 공통 요소 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  min-width: 1080px; /* PC 기준 사이트 */
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.85;
+  word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+}
+
+/* 키보드로 이동할 때 보이는 테두리 */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* 가운데 정렬되는 본문 폭 */
+.wrap {
+  width: min(1240px, 100% - 112px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 사진 영역: 사진이 없어도 칸의 크기와 배경색이 유지됩니다 */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: #b9a98c;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ratio-wide   { aspect-ratio: 3 / 2; }
+.ratio-tall   { aspect-ratio: 4 / 5; }
+.ratio-square { aspect-ratio: 1 / 1; }
+
+/* 밑줄 링크 */
+.text-link {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  transition: letter-spacing 0.3s;
+}
+
+.text-link:hover {
+  letter-spacing: 0.06em;
+}
+
+/* 버튼 */
+.button {
+  display: inline-block;
+  padding: 14px 34px;
+  border: 1px solid var(--green);
+  border-radius: 40px;
+  background: var(--green);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.3s, opacity 0.3s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  background: var(--brown);
+  border-color: var(--brown);
+}
+
+.button-line {
+  background: transparent;
+  color: var(--green);
+}
+
+.button-line:hover {
+  color: var(--white);
+}
+
+
+/* ---------- 3. 헤더 / 푸터 (모든 페이지 공통) ---------- */
+.site-header {
+  position: sticky; /* 스크롤해도 위에 고정 */
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 56px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(243, 238, 225, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 25px;
+  letter-spacing: 0.02em;
+}
+
+.logo span {
+  margin-left: 12px;
+  color: var(--brown);
+  font-family: var(--font-jp);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.gnb {
+  display: flex;
+  gap: 52px;
+}
+
+.gnb a {
+  position: relative;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+}
+
+/* 메뉴 밑줄 */
+.gnb a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.gnb a:hover::after,
+.gnb a.active::after {
+  transform: scaleX(1);
+}
+
+.site-footer {
+  padding: 80px 0 36px;
+  background: var(--ink);
+  color: var(--beige);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(227, 214, 189, 0.25);
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-family: var(--font-title);
+  font-size: 40px;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 40px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+.footer-nav a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.copyright {
+  padding-top: 24px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+
+/* ---------- 4. MAIN 페이지 ---------- */
+
+/* 4-1. 잡지 표지 같은 메인 비주얼 */
+.cover {
+  height: calc(100vh - var(--header-height));
+  min-height: 620px;
+  max-height: 1000px;
+  background: #4d4032;
+  color: var(--white);
+}
+
+/* 글자가 잘 보이도록 사진 위에 어두운 막 */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 14, 9, 0.7) 0%, rgba(20, 14, 9, 0.2) 55%, rgba(20, 14, 9, 0.35) 100%);
+}
+
+.cover-text {
+  position: absolute;
+  left: 56px;
+  bottom: 64px;
+  z-index: 2;
+  animation: rise 1.2s ease both;
+}
+
+.cover-issue {
+  font-family: var(--font-title);
+  font-size: 18px;
+}
+
+.cover h1 {
+  margin: 8px 0 28px;
+  font-family: var(--font-title);
+  font-size: clamp(100px, 13vw, 210px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+
+.cover-desc {
+  font-family: var(--font-serif);
+  font-size: 19px;
+}
+
+.cover-vertical {
+  position: absolute;
+  top: 56px;
+  right: 56px;
+  z-index: 2;
+  writing-mode: vertical-rl; /* 세로쓰기 */
+  font-family: var(--font-jp);
+  font-size: 30px;
+  letter-spacing: 0.4em;
+}
+
+/* 4-2. 소개 */
+.intro {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 96px;
+  padding: 150px 0;
+}
+
+.intro-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 56px;
+}
+
+.intro h2 {
+  font-size: 56px;
+}
+
+.vertical {
+  writing-mode: vertical-rl;
+  color: var(--red);
+  font-family: var(--font-jp);
+  font-size: 15px;
+  letter-spacing: 0.35em;
+}
+
+.intro-body {
+  grid-column: 1;
+}
+
+.intro-body .lead {
+  margin-bottom: 28px;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  line-height: 1.9;
+}
+
+.intro-figure {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+figcaption {
+  margin-top: 14px;
+  color: var(--brown);
+  font-size: 13px;
+}
+
+/* 4-3. 역사 */
+.history {
+  padding: 130px 0;
+  background: var(--beige);
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: center;
+  gap: 96px;
+}
+
+.history h2 {
+  margin-bottom: 28px;
+}
+
+.timeline {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline strong {
+  color: var(--red);
+  font-family: var(--font-title);
+  font-size: 36px;
+  font-weight: 400;
+}
+
+/* 4-4. 재료 아카이브 */
+.archive {
+  padding: 150px 0 90px;
+}
+
+.archive-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 72px;
+  padding-bottom: 24px;
+  border-bottom: 3px double var(--brown);
+}
+
+.archive-head h2 {
+  font-family: var(--font-title);
+  font-size: 76px;
+  line-height: 1.1;
+}
+
+.entry-jp {
+  color: var(--red);
+  font-family: var(--font-jp);
+  font-size: 15px;
+  letter-spacing: 0.25em;
+}
+
+.entry h3 {
+  margin: 4px 0 16px;
+}
+
+.entry dl {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.entry dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry dt {
+  color: var(--brown);
+}
+
+/* 첫 번째 재료: 큰 사진 + 옆 설명 */
+.entry-beef {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  align-items: end;
+  gap: 56px;
+  margin-bottom: 120px;
+}
+
+.entry-beef h3 {
+  font-size: 44px;
+}
+
+/* 두 개씩 어긋나게 배치 */
+.entry-pair {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: start;
+  gap: 110px;
+  margin-bottom: 120px;
+}
+
+.entry-pair .entry:nth-child(2) {
+  padding-top: 160px;
+}
+
+.entry-pair.reverse {
+  grid-template-columns: 6fr 5fr;
+}
+
+.entry-pair .entry-text {
+  max-width: 440px;
+  margin-top: 28px;
+}
+
+.entry .photo img {
+  transition: transform 0.8s;
+}
+
+.entry .photo:hover img {
+  transform: scale(1.04);
+}
+
+/* 4-5. MY SHABU 이동 배너 */
+.banner {
+  display: block;
+  height: 82vh;
+  min-height: 560px;
+  max-height: 820px;
+  background: #3f4a38;
+  color: var(--white);
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 26, 18, 0.46);
+  transition: background 0.5s;
+}
+
+.banner img {
+  transition: transform 1.2s;
+}
+
+.banner:hover img {
+  transform: scale(1.05);
+}
+
+.banner:hover::after {
+  background: rgba(22, 26, 18, 0.32);
+}
+
+/* 링크 테두리가 잘리지 않도록 안쪽에 표시 */
+.banner:focus-visible {
+  outline-offset: -8px;
+}
+
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.banner h2 {
+  font-size: clamp(48px, 5.4vw, 84px);
+}
+
+.banner-text p {
+  margin: 24px 0 40px;
+  font-size: 18px;
+}
+
+.banner-link {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid var(--white);
+  font-family: var(--font-serif);
+  transition: background 0.3s, color 0.3s;
+}
+
+.banner:hover .banner-link {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.banner-vertical {
+  position: absolute;
+  right: 56px;
+  bottom: 48px;
+  z-index: 2;
+  writing-mode: vertical-rl;
+  font-family: var(--font-jp);
+  font-size: 40px;
+  letter-spacing: 0.3em;
+}
+
+/* 4-6. HOW TO 이동 영역 */
+.howto-teaser {
+  padding: 130px 0;
+  background: var(--green);
+  color: var(--ivory);
+}
+
+.teaser-link {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  align-items: center;
+  gap: 110px;
+}
+
+.teaser-text h2 {
+  margin-bottom: 28px;
+  font-family: var(--font-title);
+  font-size: 72px;
+  line-height: 1.1;
+}
+
+.teaser-text ol {
+  margin: 36px 0 44px;
+  border-top: 1px solid rgba(243, 238, 225, 0.3);
+  counter-reset: teaser;
+}
+
+.teaser-text li {
+  counter-increment: teaser;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(243, 238, 225, 0.3);
+  font-family: var(--font-serif);
+}
+
+.teaser-text li::before {
+  content: "0" counter(teaser);
+  display: inline-block;
+  width: 56px;
+  font-family: var(--font-title);
+  color: var(--beige);
+}
+
+.teaser-link .photo img {
+  transition: transform 0.8s;
+}
+
+.teaser-link:hover .photo img {
+  transform: scale(1.05);
+}
+
+.teaser-link:hover .text-link {
+  letter-spacing: 0.06em;
+}
+
+
+/* ---------- 5. HOW TO 페이지 ---------- */
+
+/* 5-1. 메인 비주얼: 왼쪽 글 + 오른쪽 사진 */
+.recipe-hero {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  height: calc(100vh - var(--header-height));
+  min-height: 580px;
+  max-height: 900px;
+}
+
+.recipe-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px;
+  background: var(--green);
+  color: var(--ivory);
+}
+
+.recipe-hero h1 {
+  font-family: var(--font-title);
+  font-size: clamp(58px, 6vw, 96px);
+  line-height: 1.05;
+  animation: rise 1s ease both;
+}
+
+.recipe-hero-text p {
+  margin: 32px 0 48px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+/* 5-2. 준비물 */
+.prep {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 56px;
+  padding: 100px 0;
+  border-bottom: 3px double var(--brown);
+}
+
+.prep h2 {
+  font-size: 34px;
+}
+
+.prep dl div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prep dl div:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.prep dt {
+  color: var(--brown);
+  font-family: var(--font-serif);
+}
+
+/* 5-3. 조리 단계 */
+.steps {
+  padding: 130px 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 88px;
+  margin-bottom: 140px;
+}
+
+.step:last-child {
+  margin-bottom: 0;
+}
+
+/* 짝수 단계는 글 왼쪽, 사진 오른쪽 */
+.step:nth-child(even) {
+  grid-template-columns: 5fr 7fr;
+}
+
+.step:nth-child(even) .photo {
+  order: 2;
+}
+
+.step-number {
+  color: var(--red);
+  font-family: var(--font-title);
+  font-size: 54px;
+  line-height: 1.2;
+}
+
+.step h2 {
+  margin: 12px 0 24px;
+  font-size: 38px;
+}
+
+.tip {
+  margin-top: 28px;
+  padding: 18px 22px;
+  background: var(--beige);
+  color: var(--brown);
+  font-size: 14px;
+}
+
+.notes {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.notes li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.notes strong {
+  display: inline-block;
+  width: 110px;
+  color: var(--green);
+}
+
+.sauces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.sauces div {
+  padding-top: 18px;
+  border-top: 3px solid var(--brown);
+  font-size: 14px;
+}
+
+.sauces h3 {
+  margin-bottom: 8px;
+  font-size: 21px;
+}
+
+/* 5-4. 마무리 */
+.finish {
+  background: var(--beige);
+  text-align: center;
+}
+
+.finish-photo {
+  height: 80vh;
+  min-height: 520px;
+  max-height: 820px;
+}
+
+.finish-text {
+  padding: 90px 0 110px;
+}
+
+.finish-text p {
+  margin: 20px 0 40px;
+}
+
+
+/* ---------- 6. MY SHABU 페이지 ---------- */
+.maker {
+  padding: 18px 0 56px;
+  text-align: center;
+}
+
+.maker-title h1 {
+  font-family: var(--font-title);
+  font-size: 40px;
+}
+
+.maker-title p {
+  color: var(--brown);
+  line-height: 1.6;
+}
+
+.shabu {
+  position: relative;
+  counter-reset: picked; /* 담은 재료 개수 세기 */
+}
+
+/* 6-1. 실제 체크박스는 화면에서 숨기고, label을 눌러 선택합니다 */
+.shabu input {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.pick:checked {
+  counter-increment: picked;
+}
+
+/* 6-2. 화면 배치: 육수(왼쪽) - 냄비(가운데) - 소스(오른쪽) */
+.stage {
+  display: grid;
+  grid-template-columns: 210px auto 210px;
+  justify-content: center;
+  align-items: center;
+  column-gap: 48px;
+}
+
+.picker,
+.result {
+  grid-column: 1 / -1;
+}
+
+.side h2 {
+  font-size: 22px;
+}
+
+.side > p {
+  margin-bottom: 10px;
+  color: var(--brown);
+  font-size: 13px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  margin-top: 10px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: var(--white);
+  text-align: left;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s, background 0.3s, border-color 0.3s;
+}
+
+.option:hover {
+  transform: translateY(-3px);
+  border-color: var(--brown);
+}
+
+.option img {
+  grid-row: 1 / 3;
+  width: 64px;
+  height: 64px;
+}
+
+.option .choice-name {
+  align-self: end;
+}
+
+.option-state {
+  align-self: start;
+}
+
+.option-state::before {
+  content: "고르기";
+  color: var(--brown);
+  font-size: 12px;
+}
+
+/* 냄비 */
+.pot-area {
+  padding: 8px 0;
+}
+
+/* 선택한 육수의 냄비를 위에 겹쳐 보여줍니다 */
+.pot-broth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+#broth-spicy:checked ~ .stage .pot-spicy,
+#broth-soy:checked   ~ .stage .pot-soy {
+  opacity: 1;
+}
+
+/* 냄비 모서리에 놓이는 소스 그릇 */
+.dish {
+  position: absolute;
+  width: 21%;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.35s, transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.dish-ponzu  { left: -3%;  bottom: -1%; }
+.dish-sesame { right: -3%; bottom: -1%; }
+.dish-chili  { right: -3%; top: -1%; }
+
+#sauce-ponzu:checked  ~ .stage .dish-ponzu,
+#sauce-sesame:checked ~ .stage .dish-sesame,
+#sauce-chili:checked  ~ .stage .dish-chili {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ★ 육수·소스 선택 상태 표시 */
+#broth-kombu:checked  ~ .stage label[for="broth-kombu"],
+#broth-spicy:checked  ~ .stage label[for="broth-spicy"],
+#broth-soy:checked    ~ .stage label[for="broth-soy"],
+#sauce-ponzu:checked  ~ .stage label[for="sauce-ponzu"],
+#sauce-sesame:checked ~ .stage label[for="sauce-sesame"],
+#sauce-chili:checked  ~ .stage label[for="sauce-chili"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+#broth-kombu:checked  ~ .stage label[for="broth-kombu"] .option-state::before,
+#broth-spicy:checked  ~ .stage label[for="broth-spicy"] .option-state::before,
+#broth-soy:checked    ~ .stage label[for="broth-soy"] .option-state::before {
+  content: "✓ 선택했어요";
+  color: var(--beige);
+}
+
+#sauce-ponzu:checked  ~ .stage label[for="sauce-ponzu"] .option-state::before,
+#sauce-sesame:checked ~ .stage label[for="sauce-sesame"] .option-state::before,
+#sauce-chili:checked  ~ .stage label[for="sauce-chili"] .option-state::before {
+  content: "✓ 담았어요";
+  color: var(--beige);
+}
+
+#broth-kombu:focus-visible  ~ .stage label[for="broth-kombu"],
+#broth-spicy:focus-visible  ~ .stage label[for="broth-spicy"],
+#broth-soy:focus-visible    ~ .stage label[for="broth-soy"],
+#sauce-ponzu:focus-visible  ~ .stage label[for="sauce-ponzu"],
+#sauce-sesame:focus-visible ~ .stage label[for="sauce-sesame"],
+#sauce-chili:focus-visible  ~ .stage label[for="sauce-chili"] {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.pot {
+  position: relative;
+  /* 화면 높이에 맞춰 냄비 크기가 정해집니다 */
+  width: clamp(340px, calc(100vh - 480px), 560px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.pot-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 냄비 속 재료: 평소에는 위에 떠서 안 보임 */
+.in-pot {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-90px) scale(1.25) rotate(-14deg);
+  transition: opacity 0.35s, visibility 0.35s,
+              transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+  pointer-events: none;
+}
+
+.in-pot img {
+  width: 100%;
+  filter: drop-shadow(0 7px 3px rgba(105, 64, 22, 0.28));
+}
+
+/* 재료별 위치와 크기: left, top, width 값을 바꾸면 이동합니다 */
+.in-beef     { left: 21%; top: 21%; width: 31%; }
+.in-bokchoy  { left: 50%; top: 18%; width: 29%; }
+.in-shiitake { left: 53%; top: 44%; width: 28%; }
+.in-enoki    { left: 18%; top: 44%; width: 29%; }
+.in-tofu     { left: 37%; top: 57%; width: 26%; }
+
+/* ★ 선택한 재료가 냄비에 담기는 부분 */
+#beef:checked     ~ .stage .in-beef,
+#bokchoy:checked  ~ .stage .in-bokchoy,
+#shiitake:checked ~ .stage .in-shiitake,
+#enoki:checked    ~ .stage .in-enoki,
+#tofu:checked     ~ .stage .in-tofu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+/* 담긴 재료는 육수 위에서 살짝 흔들립니다 */
+#beef:checked     ~ .stage .in-beef img,
+#bokchoy:checked  ~ .stage .in-bokchoy img,
+#shiitake:checked ~ .stage .in-shiitake img,
+#enoki:checked    ~ .stage .in-enoki img,
+#tofu:checked     ~ .stage .in-tofu img {
+  animation: bob 3.2s ease-in-out 0.7s infinite;
+}
+
+.in-bokchoy img  { animation-direction: reverse; }
+.in-shiitake img { animation-direction: alternate; }
+
+/* 거품 */
+.bubbles span {
+  position: absolute;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  opacity: 0;
+  animation: bubble 2.4s ease-in infinite;
+  pointer-events: none;
+}
+
+.bubbles span:nth-child(1) { left: 47%; top: 40%; }
+.bubbles span:nth-child(2) { left: 29%; top: 40%; animation-delay: 0.5s; }
+.bubbles span:nth-child(3) { left: 70%; top: 40%; animation-delay: 1.1s; }
+.bubbles span:nth-child(4) { left: 33%; top: 73%; animation-delay: 1.6s; }
+.bubbles span:nth-child(5) { left: 66%; top: 72%; animation-delay: 0.8s; }
+.bubbles span:nth-child(6) { left: 50%; top: 24%; animation-delay: 1.9s; }
+
+/* 김 */
+.steam span {
+  position: absolute;
+  z-index: 4;
+  top: 12%;
+  width: 34px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--white);
+  filter: blur(18px);
+  opacity: 0;
+  animation: steam 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.steam span:nth-child(1) { left: 30%; }
+.steam span:nth-child(2) { left: 48%; animation-delay: 1.6s; }
+.steam span:nth-child(3) { left: 64%; animation-delay: 3.1s; }
+
+/* 6-3. 안내 문구와 개수 */
+.status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 32px;
+  margin-bottom: 8px;
+}
+
+.count {
+  display: none;
+  color: var(--green);
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.count::after {
+  content: counter(picked) " / 5";
+}
+
+#beef:checked     ~ .stage .hint,
+#bokchoy:checked  ~ .stage .hint,
+#shiitake:checked ~ .stage .hint,
+#enoki:checked    ~ .stage .hint,
+#tofu:checked     ~ .stage .hint {
+  display: none;
+}
+
+#beef:checked     ~ .stage .count,
+#bokchoy:checked  ~ .stage .count,
+#shiitake:checked ~ .stage .count,
+#enoki:checked    ~ .stage .count,
+#tofu:checked     ~ .stage .count {
+  display: block;
+}
+
+/* 6-4. 재료 선택 버튼 */
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 80px 80px 14px 14px;
+  background: var(--white);
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.choice:hover {
+  transform: translateY(-5px);
+  border-color: var(--brown);
+}
+
+.choice img {
+  width: 80px;
+  height: 80px;
+}
+
+.choice-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+}
+
+.choice-state::before {
+  content: "담기";
+  color: var(--brown);
+  font-size: 12px;
+}
+
+/* ★ 선택 상태 표시 */
+#beef:checked     ~ .stage label[for="beef"],
+#bokchoy:checked  ~ .stage label[for="bokchoy"],
+#shiitake:checked ~ .stage label[for="shiitake"],
+#enoki:checked    ~ .stage label[for="enoki"],
+#tofu:checked     ~ .stage label[for="tofu"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 10px 20px rgba(38, 58, 45, 0.25);
+  transform: translateY(-5px);
+}
+
+#beef:checked     ~ .stage label[for="beef"] .choice-state::before,
+#bokchoy:checked  ~ .stage label[for="bokchoy"] .choice-state::before,
+#shiitake:checked ~ .stage label[for="shiitake"] .choice-state::before,
+#enoki:checked    ~ .stage label[for="enoki"] .choice-state::before,
+#tofu:checked     ~ .stage label[for="tofu"] .choice-state::before {
+  content: "✓ 담았어요";
+  color: var(--beige);
+}
+
+/* 키보드(Tab)로 선택 중인 재료 표시 */
+#beef:focus-visible     ~ .stage label[for="beef"],
+#bokchoy:focus-visible  ~ .stage label[for="bokchoy"],
+#shiitake:focus-visible ~ .stage label[for="shiitake"],
+#enoki:focus-visible    ~ .stage label[for="enoki"],
+#tofu:focus-visible     ~ .stage label[for="tofu"],
+#done:focus-visible     ~ .stage label[for="done"] {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+/* '완성하기'는 재료를 하나 이상 담아야 누를 수 있습니다 */
+#done {
+  visibility: hidden;
+}
+
+.button-done {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+#beef:checked     ~ #done,
+#bokchoy:checked  ~ #done,
+#shiitake:checked ~ #done,
+#enoki:checked    ~ #done,
+#tofu:checked     ~ #done {
+  visibility: visible;
+}
+
+#beef:checked     ~ .stage .button-done,
+#bokchoy:checked  ~ .stage .button-done,
+#shiitake:checked ~ .stage .button-done,
+#enoki:checked    ~ .stage .button-done,
+#tofu:checked     ~ .stage .button-done {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 6-5. 완성 화면 */
+.result {
+  display: none;
+  padding-top: 20px;
+  animation: rise 0.8s ease both;
+}
+
+.result h2 {
+  margin-bottom: 12px;
+  color: var(--green);
+}
+
+.result dl {
+  width: 640px;
+  margin: 0 auto 14px;
+  border-top: 1px solid var(--line);
+}
+
+.result dl div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.result dt {
+  width: 60px;
+  color: var(--brown);
+}
+
+.result dd {
+  display: none;
+  padding: 3px 16px;
+  border: 1px solid var(--brown);
+  border-radius: 30px;
+  font-family: var(--font-serif);
+}
+
+.result .no-sauce {
+  display: block;
+}
+
+#sauce-ponzu:checked  ~ .stage .no-sauce,
+#sauce-sesame:checked ~ .stage .no-sauce,
+#sauce-chili:checked  ~ .stage .no-sauce {
+  display: none;
+}
+
+#broth-kombu:checked  ~ .stage .r-broth-kombu,
+#broth-spicy:checked  ~ .stage .r-broth-spicy,
+#broth-soy:checked    ~ .stage .r-broth-soy,
+#sauce-ponzu:checked  ~ .stage .r-sauce-ponzu,
+#sauce-sesame:checked ~ .stage .r-sauce-sesame,
+#sauce-chili:checked  ~ .stage .r-sauce-chili {
+  display: block;
+}
+
+#beef:checked     ~ .stage .r-beef,
+#bokchoy:checked  ~ .stage .r-bokchoy,
+#shiitake:checked ~ .stage .r-shiitake,
+#enoki:checked    ~ .stage .r-enoki,
+#tofu:checked     ~ .stage .r-tofu {
+  display: block;
+}
+
+.full-set {
+  display: none;
+  color: var(--red);
+}
+
+#beef:checked ~ #bokchoy:checked ~ #shiitake:checked ~ #enoki:checked ~ #tofu:checked ~ .stage .full-set {
+  display: block;
+}
+
+/* ★ '완성하기'를 체크하면: 선택 영역을 숨기고 완성 화면 표시 */
+#done:checked ~ .stage .picker {
+  display: none;
+}
+
+/* 양옆 선택 항목은 자리를 유지한 채 숨겨 냄비가 가운데에 남습니다 */
+#done:checked ~ .stage .side {
+  visibility: hidden;
+}
+
+#done:checked ~ .stage .result {
+  display: block;
+}
+
+#done:checked ~ .stage .pot {
+  animation: finish 0.9s ease;
+}
+
+#done:checked ~ .stage .steam span {
+  width: 52px;
+  animation-duration: 3.5s;
+}
+
+/* 완성 화면에서는 보이지 않는 선택 항목을 조작할 수 없게 합니다 */
+.shabu input:has(~ #done:checked) {
+  visibility: hidden;
+}
+
+
+/* ---------- 7. 애니메이션 ---------- */
+@keyframes rise {
+  from { opacity: 0; translate: 0 30px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-5px) rotate(2.5deg); }
+}
+
+@keyframes bubble {
+  0%   { opacity: 0;   transform: scale(0.3); }
+  50%  { opacity: 0.9; }
+  100% { opacity: 0;   transform: scale(1.5); }
+}
+
+@keyframes steam {
+  0%   { opacity: 0;    transform: translateY(40px) scaleX(0.7); }
+  45%  { opacity: 0.45; }
+  100% { opacity: 0;    transform: translateY(-110px) translateX(24px) scaleX(1.4); }
+}
+
+@keyframes finish {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.05) rotate(1.5deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes banner-open {
+  from { clip-path: inset(12% 10%); }
+  to   { clip-path: inset(0 0); }
+}
+
+/* 스크롤하면 배너가 펼쳐지며 등장 (Chrome, Edge 등 지원 브라우저에서만 적용) */
+@supports (animation-timeline: view()) {
+  .banner {
+    animation: banner-open linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 42%;
+  }
+}
+
+/* 움직임 줄이기를 설정한 사용자에게는 애니메이션을 끕니다 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
