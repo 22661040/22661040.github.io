@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<g stroke="#4a3020" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="238" width="78" height="124" rx="34" fill="#6b4630" stroke-width="6"/>
+<rect x="36" y="268" width="34" height="64" rx="17" fill="#f3eee1" stroke-width="5"/>
+<rect x="508" y="238" width="78" height="124" rx="34" fill="#6b4630" stroke-width="6"/>
+<rect x="530" y="268" width="34" height="64" rx="17" fill="#f3eee1" stroke-width="5"/>
+<circle cx="300" cy="300" r="250" fill="#6b4630" stroke-width="6"/>
+<circle cx="300" cy="300" r="231" fill="#c89355" stroke-width="5"/>
+<circle cx="300" cy="300" r="209" fill="#e9dcc0" stroke-width="5"/>
+<circle cx="300" cy="306" r="194" fill="#f6eedb" stroke="none"/>
+<g transform="rotate(-24 300 300)"><path d="M178 282 Q215 268 252 281 T330 281 T422 280 L418 318 Q382 332 346 319 T266 320 T182 321 Z" fill="#68724a" stroke="#4f5936" stroke-width="3" opacity="0.55"/><path d="M196 301 Q250 292 300 302 T404 298" fill="none" stroke="#4f5936" stroke-width="3" opacity="0.5"/></g>
+<path d="M135 270 A168 168 0 0 1 232 147" fill="none" stroke="#fff6dc" stroke-width="10" opacity="0.8"/>
+<path d="M445 382 A168 168 0 0 1 396 436" fill="none" stroke="#fff6dc" stroke-width="7" opacity="0.7"/>
+<path d="M84 262 A220 220 0 0 1 196 106" fill="none" stroke="#e9bf86" stroke-width="7"/>
+<circle cx="170" cy="360" r="7" fill="#f6eedb" stroke="#c89355" stroke-width="2"/>
+<circle cx="190" cy="383" r="4" fill="#f6eedb" stroke="#c89355" stroke-width="2"/>
+<circle cx="405" cy="195" r="6" fill="#f6eedb" stroke="#c89355" stroke-width="2"/>
+<circle cx="425" cy="218" r="3" fill="#f6eedb" stroke="#c89355" stroke-width="2"/>
+<circle cx="262" cy="448" r="5" fill="#f6eedb" stroke="#c89355" stroke-width="2"/>
+<circle cx="345" cy="150" r="4" fill="#f6eedb" stroke="#c89355" stroke-width="2"/>
+<path d="M170 235 Q230 190 285 225 T405 220" fill="none" stroke="#fffdf4" stroke-width="12" opacity="0.8"/><path d="M185 395 Q250 430 310 398 T420 385" fill="none" stroke="#fffdf4" stroke-width="9" opacity="0.8"/>
+</g>
+</svg>

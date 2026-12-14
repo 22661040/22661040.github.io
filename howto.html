@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How To | Shabu Archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-howto">
+
+  <!-- 공통 헤더 -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      Shabu Archive
+      <span lang="ja">しゃぶしゃぶ</span>
+    </a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="index.html">MAIN</a>
+      <a href="howto.html" class="active" aria-current="page">HOW TO</a>
+      <a href="myshabu.html">MY SHABU</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. 페이지 메인 비주얼 -->
+    <section class="recipe-hero">
+      <div class="recipe-hero-text">
+        <h1>Shabu-shabu<br>Recipe</h1>
+        <p>
+          좋은 재료와 맑은 육수만 있으면 됩니다.<br>
+          식탁 위에서 천천히 완성하는 네 단계를 소개합니다.
+        </p>
+        <a class="text-link" href="#ingredients">재료부터 살펴보기</a>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <span class="hero-ring"></span>
+        <span class="hero-ring hero-ring-small"></span>
+        <img class="float f-beef"     src="images/beef.svg"     alt="">
+        <img class="float f-bokchoy"  src="images/bokchoy.svg"  alt="">
+        <img class="float f-shiitake" src="images/shiitake.svg" alt="">
+        <img class="float f-enoki"    src="images/enoki.svg"    alt="">
+        <img class="float f-tofu"     src="images/tofu.svg"     alt="">
+        <p class="hero-jp" lang="ja">鍋の中の五つの素材</p>
+      </div>
+    </section>
+
+
+    <!-- 2. 재료 아카이브 (INDEX에서 이동)
+         재료 카드를 누르면 상세 정보가 나타납니다. JavaScript 없이 radio + CSS(:checked)로 동작합니다.
+         ※ input(radio)은 반드시 .ing-cards, .ing-detail보다 앞에 있어야 합니다. -->
+    <section class="ingredients wrap" id="ingredients">
+      <div class="archive-head">
+        <h2>Ingredient Archive</h2>
+        <p>냄비를 채우는 다섯 가지 재료를 기록했습니다.<br>카드를 눌러 하나씩 살펴보세요.</p>
+      </div>
+
+      <div class="ing-explorer">
+        <input type="radio" name="ing" id="ing-none" checked aria-label="재료 설명 닫기">
+        <input type="radio" name="ing" id="ing-beef"     aria-label="우삼겹 보기">
+        <input type="radio" name="ing" id="ing-bokchoy"  aria-label="청경채 보기">
+        <input type="radio" name="ing" id="ing-shiitake" aria-label="표고버섯 보기">
+        <input type="radio" name="ing" id="ing-enoki"    aria-label="팽이버섯 보기">
+        <input type="radio" name="ing" id="ing-tofu"     aria-label="두부 보기">
+
+        <ul class="ing-cards">
+          <li><label class="ing-card" for="ing-beef">
+            <img src="images/beef.svg" alt="">
+            <span class="ing-card-jp" lang="ja">牛バラ肉</span>
+            <span class="ing-card-name">우삼겹</span>
+          </label></li>
+          <li><label class="ing-card" for="ing-bokchoy">
+            <img src="images/bokchoy.svg" alt="">
+            <span class="ing-card-jp" lang="ja">青梗菜</span>
+            <span class="ing-card-name">청경채</span>
+          </label></li>
+          <li><label class="ing-card" for="ing-shiitake">
+            <img src="images/shiitake.svg" alt="">
+            <span class="ing-card-jp" lang="ja">椎茸</span>
+            <span class="ing-card-name">표고버섯</span>
+          </label></li>
+          <li><label class="ing-card" for="ing-enoki">
+            <img src="images/enoki.svg" alt="">
+            <span class="ing-card-jp" lang="ja">えのき茸</span>
+            <span class="ing-card-name">팽이버섯</span>
+          </label></li>
+          <li><label class="ing-card" for="ing-tofu">
+            <img src="images/tofu.svg" alt="">
+            <span class="ing-card-jp" lang="ja">豆腐</span>
+            <span class="ing-card-name">두부</span>
+          </label></li>
+        </ul>
+
+        <div class="ing-detail">
+          <p class="ing-hint">위의 재료 카드를 눌러 보세요. 특징과 익히는 법, 어울리는 소스가 이곳에 펼쳐집니다.</p>
+
+          <article class="ing ing-beef">
+            <div class="photo"><img src="images/ing-beef.jpg" alt="접시에 겹겹이 담은 얇게 썬 우삼겹"></div>
+            <div class="ing-text">
+              <p class="entry-jp" lang="ja">牛バラ肉</p>
+              <h3>우삼겹</h3>
+              <p>소의 뱃살 부위를 종이처럼 얇게 썬 고기입니다. 살코기와 지방이 층을 이루어, 잠깐만 익혀도 고소한 맛이 진하게 납니다.</p>
+              <dl>
+                <div><dt>샤브샤브에서의 역할</dt><dd>냄비의 중심이 되는 고기, 고소한 맛을 책임집니다</dd></div>
+                <div><dt>익히는 법</dt><dd>붉은 기가 사라질 때까지 흔들기</dd></div>
+                <div><dt>어울리는 소스</dt><dd>폰즈</dd></div>
+              </dl>
+              <label class="ing-close" for="ing-none">닫기</label>
+            </div>
+          </article>
+
+          <article class="ing ing-bokchoy">
+            <div class="photo"><img src="images/ing-bokchoy.jpg" alt="물기를 머금은 신선한 청경채"></div>
+            <div class="ing-text">
+              <p class="entry-jp" lang="ja">青梗菜</p>
+              <h3>청경채</h3>
+              <p>아삭한 줄기와 부드러운 잎을 함께 즐기는 채소입니다. 맛이 순해 고기의 기름진 맛을 산뜻하게 잡아줍니다.</p>
+              <dl>
+                <div><dt>샤브샤브에서의 역할</dt><dd>기름진 맛을 산뜻하게 잡아주는 채소</dd></div>
+                <div><dt>익히는 법</dt><dd>줄기 먼저, 잎은 나중에</dd></div>
+                <div><dt>어울리는 소스</dt><dd>참깨</dd></div>
+              </dl>
+              <label class="ing-close" for="ing-none">닫기</label>
+            </div>
+          </article>
+
+          <article class="ing ing-shiitake">
+            <div class="photo"><img src="images/ing-shiitake.jpg" alt="갓에 십자 모양 칼집을 낸 표고버섯"></div>
+            <div class="ing-text">
+              <p class="entry-jp" lang="ja">椎茸</p>
+              <h3>표고버섯</h3>
+              <p>두툼한 식감과 깊은 향을 가진 버섯입니다. 갓에 칼집을 내면 모양이 살고 속까지 고르게 익습니다.</p>
+              <dl>
+                <div><dt>샤브샤브에서의 역할</dt><dd>국물에 향을 더하는 재료</dd></div>
+                <div><dt>익히는 법</dt><dd>일찍 넣어 3~4분</dd></div>
+                <div><dt>어울리는 소스</dt><dd>폰즈</dd></div>
+              </dl>
+              <label class="ing-close" for="ing-none">닫기</label>
+            </div>
+          </article>
+
+          <article class="ing ing-enoki">
+            <div class="photo"><img src="images/ing-enoki.jpg" alt="가닥이 가지런한 하얀 팽이버섯"></div>
+            <div class="ing-text">
+              <p class="entry-jp" lang="ja">えのき茸</p>
+              <h3>팽이버섯</h3>
+              <p>가늘고 긴 가닥이 육수를 머금는 버섯입니다. 밑동을 잘라내고 작은 다발로 나누어 속까지 충분히 익혀 드세요.</p>
+              <dl>
+                <div><dt>샤브샤브에서의 역할</dt><dd>가닥마다 육수를 머금어 맛을 전하는 재료</dd></div>
+                <div><dt>익히는 법</dt><dd>2분 이상 충분히</dd></div>
+                <div><dt>어울리는 소스</dt><dd>참깨</dd></div>
+              </dl>
+              <label class="ing-close" for="ing-none">닫기</label>
+            </div>
+          </article>
+
+          <article class="ing ing-tofu">
+            <div class="photo"><img src="images/ing-tofu.jpg" alt="네모나게 썬 부드러운 두부"></div>
+            <div class="ing-text">
+              <p class="entry-jp" lang="ja">豆腐</p>
+              <h3>두부</h3>
+              <p>담백한 맛으로 쉬어가는 재료입니다. 센 불에서는 부서지기 쉬우니 은근하게 데우듯 익힙니다.</p>
+              <dl>
+                <div><dt>샤브샤브에서의 역할</dt><dd>고기와 채소 사이에서 쉬어가는 담백한 재료</dd></div>
+                <div><dt>익히는 법</dt><dd>약하게 끓는 육수에 3분</dd></div>
+                <div><dt>어울리는 소스</dt><dd>폰즈</dd></div>
+              </dl>
+              <label class="ing-close" for="ing-none">닫기</label>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 3. 준비물 -->
+    <section class="prep wrap">
+      <div class="prep-head">
+        <h2>2인분 준비물</h2>
+        <p>위에서 살펴본 재료를 이만큼 준비하면 됩니다.</p>
+      </div>
+      <dl>
+        <div><dt>육수</dt><dd>물 1.5L, 다시마 10g (약 10×10cm 한 장)<span class="prep-icons" aria-hidden="true"><img src="images/broth-kombu.svg" alt=""></span></dd></div>
+        <div><dt>고기</dt><dd>얇게 썬 우삼겹 300g<span class="prep-icons" aria-hidden="true"><img src="images/beef.svg" alt=""></span></dd></div>
+        <div><dt>채소와 버섯</dt><dd>청경채 4포기, 표고버섯 4개, 팽이버섯 1봉<span class="prep-icons" aria-hidden="true"><img src="images/bokchoy.svg" alt=""><img src="images/shiitake.svg" alt=""><img src="images/enoki.svg" alt=""></span></dd></div>
+        <div><dt>그 밖에</dt><dd>두부 1/2모, 폰즈소스, 참깨소스<span class="prep-icons" aria-hidden="true"><img src="images/tofu.svg" alt=""><img src="images/sauce-ponzu.svg" alt=""><img src="images/sauce-sesame.svg" alt=""></span></dd></div>
+      </dl>
+    </section>
+
+
+    <!-- 4. 조리 과정 4단계 (단계마다 배경색과 사진 모양이 달라집니다) -->
+    <div class="steps" id="steps">
+
+      <section class="step step-1">
+        <div class="wrap step-inner">
+        <div class="photo ratio-wide">
+          <img src="images/step01.jpg" alt="다시마를 넣은 냄비에 담긴 맑은 육수">
+        </div>
+        <div class="step-text">
+          <p class="step-number">Step 01</p>
+          <h2>육수 준비하기</h2>
+          <p>
+            냄비에 물을 붓고 다시마를 30분 정도 담가 둡니다.
+            약한 불에서 천천히 데우다가 끓기 직전에 다시마를 건져내면
+            잡맛 없이 맑은 육수가 됩니다.
+          </p>
+          <p class="tip">다시마를 오래 끓이면 국물이 끈적해지고 쓴맛이 날 수 있어요.</p>
+        </div>
+        </div>
+      </section>
+
+      <section class="step step-2">
+        <div class="wrap step-inner">
+        <div class="photo ratio-wide">
+          <img src="images/step02.jpg" alt="냄비에 청경채와 표고버섯, 팽이버섯을 넣는 모습">
+        </div>
+        <div class="step-text">
+          <p class="step-number">Step 02</p>
+          <h2>채소와 버섯 넣기</h2>
+          <p>
+            육수가 끓으면 단단한 재료부터 넣습니다.
+            향이 깊은 표고버섯을 먼저, 이어서 청경채 줄기와 두부,
+            마지막으로 팽이버섯과 청경채 잎을 넣습니다.
+          </p>
+          <ul class="notes">
+            <li><strong>청경채</strong> 아삭한 식감이 남도록 짧게</li>
+            <li><strong>표고버섯</strong> 국물에 향을 더하는 재료</li>
+            <li><strong>팽이버섯</strong> 속까지 익도록 2분 이상</li>
+          </ul>
+        </div>
+        </div>
+      </section>
+
+      <section class="step step-3">
+        <div class="wrap step-inner">
+        <div class="photo ratio-wide">
+          <img src="images/step03.jpg" alt="젓가락으로 우삼겹 한 장을 육수에 흔들어 익히는 모습">
+        </div>
+        <div class="step-text">
+          <p class="step-number">Step 03</p>
+          <h2>고기 넣고 익히기</h2>
+          <p>
+            우삼겹은 한 장씩 집어 끓는 육수에서 가볍게 흔듭니다.
+            붉은 기가 완전히 사라지면 바로 건져야 부드럽습니다.
+            거품은 중간중간 걷어내면 국물이 끝까지 깔끔합니다.
+          </p>
+          <p class="tip">날고기를 집는 젓가락과 먹는 젓가락은 따로 사용하세요.</p>
+        </div>
+        </div>
+      </section>
+
+      <section class="step step-4">
+        <div class="wrap step-inner">
+        <div class="photo ratio-wide">
+          <img src="images/step04.jpg" alt="폰즈소스와 참깨소스 그릇 옆에 익힌 고기와 채소가 놓인 모습">
+        </div>
+        <div class="step-text">
+          <p class="step-number">Step 04</p>
+          <h2>소스와 함께 즐기기</h2>
+          <p>
+            익힌 재료는 작은 그릇에 덜어 소스에 찍어 먹습니다.
+            두 가지 소스를 번갈아 곁들이면 같은 재료도 새롭게 느껴집니다.
+          </p>
+          <div class="sauces">
+            <div>
+              <h3>폰즈소스</h3>
+              <p>간장에 유자나 영귤 같은 감귤즙을 더한 산뜻한 소스. 간 무와 쪽파를 곁들입니다.</p>
+            </div>
+            <div>
+              <h3>참깨소스</h3>
+              <p>갈은 참깨에 간장, 식초, 설탕을 섞은 고소하고 진한 소스. 고기와 잘 어울립니다.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- 5. 마무리 영역 -->
+    <section class="finish">
+      <div class="photo finish-photo">
+        <img src="images/howto-finish.jpg" alt="재료가 알맞게 익어 완성된 샤브샤브 한 상">
+      </div>
+      <div class="finish-text wrap">
+        <h2>이제 당신의 차례입니다</h2>
+        <p>남은 육수에는 우동이나 밥을 넣어 마무리해 보세요. 그 전에, 나만의 냄비를 먼저 구성해 볼까요?</p>
+        <a class="button" href="myshabu.html">나만의 샤브샤브 만들기</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-logo" href="index.html">Shabu Archive</a>
+        <p>샤브샤브의 역사와 재료, 조리법을 기록하는 작은 아카이브입니다.</p>
+      </div>
+      <nav class="footer-nav" aria-label="하단 메뉴">
+        <a href="index.html">MAIN</a>
+        <a href="howto.html">HOW TO</a>
+        <a href="myshabu.html">MY SHABU</a>
+      </nav>
+    </div>
+    <p class="wrap copyright">© 2026 Shabu Archive</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shabu Archive | 샤브샤브 아카이브</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-main">
+
+  <!-- 공통 헤더 (세 페이지 동일, class="active"만 현재 페이지로 변경) -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      Shabu Archive
+      <span lang="ja">しゃぶしゃぶ</span>
+    </a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="index.html" class="active" aria-current="page">MAIN</a>
+      <a href="howto.html">HOW TO</a>
+      <a href="myshabu.html">MY SHABU</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. 메인 비주얼 -->
+    <section class="cover photo">
+      <img src="images/main-hero.jpg" alt="육수가 끓는 냄비와 얇게 썬 고기, 채소가 차려진 샤브샤브 상차림">
+      <div class="cover-text">
+        <p class="cover-issue">Vol. 01, Winter Table</p>
+        <h1><span class="line"><span>Shabu</span></span><span class="line"><span>Shabu</span></span></h1>
+        <p class="cover-desc">
+          얇은 고기 한 점을 맑은 육수에 흔들어 익히는 시간.<br>
+          그 유래와 재료, 조리법을 한 권에 모았습니다.
+        </p>
+      </div>
+      <p class="cover-vertical" lang="ja" aria-hidden="true">湯気の向こうの食卓</p>
+    </section>
+
+
+    <!-- 2. 샤브샤브 소개 -->
+    <section class="intro wrap">
+      <div class="intro-heading">
+        <h2>샤브샤브란<br>무엇일까요</h2>
+        <p class="vertical" lang="ja" aria-hidden="true">しゃぶしゃぶとは</p>
+      </div>
+
+      <div class="intro-body">
+        <p class="lead">
+          아주 얇게 썬 고기와 채소를 끓는 육수에 살짝 담가 익힌 뒤,
+          소스에 찍어 먹는 일본의 냄비 요리입니다.
+        </p>
+        <p>
+          한꺼번에 푹 끓이는 전골과 달리, 먹는 사람이 먹을 만큼 직접 익힙니다.
+          재료마다 알맞은 시간이 달라서 천천히 순서를 즐기게 되고,
+          식사의 마지막에는 맛이 우러난 육수에 밥이나 면을 넣어 마무리합니다.
+        </p>
+      </div>
+
+      <figure class="intro-figure">
+        <div class="photo ratio-tall">
+          <img src="images/intro-pot.jpg" alt="젓가락으로 얇은 고기를 육수에 담그는 모습">
+        </div>
+        <figcaption>고기는 젓가락으로 집은 채 육수 속에서 가볍게 흔듭니다.</figcaption>
+      </figure>
+    </section>
+
+
+    <!-- 3. 유래와 역사 (INDEX의 중심 콘텐츠)
+         연도 버튼을 누르면 오른쪽 그림이 바뀝니다. JavaScript 없이 radio + CSS(:checked)로 동작합니다.
+         ※ input(radio)은 반드시 .timeline, .era-stage보다 앞에 있어야 합니다. -->
+    <section class="history" id="history">
+      <div class="wrap">
+
+        <div class="history-head">
+          <h2>한 냄비에 담긴 이야기</h2>
+          <p>
+            샤브샤브의 뿌리로는 중국 베이징의 양고기 요리 ‘솬양러우(涮羊肉)’가
+            자주 꼽힙니다. 이 조리법이 제2차 세계대전 뒤 일본에 전해지면서
+            양고기는 소고기로, 국물은 다시마 육수로 바뀌었다고 알려져 있습니다.
+          </p>
+          <p class="history-jp" lang="ja" aria-hidden="true">涮羊肉から鍋へ</p>
+        </div>
+
+        <div class="chrono">
+          <input type="radio" name="era" id="era-origin" checked aria-label="뿌리, 솬양러우">
+          <input type="radio" name="era" id="era-1946" aria-label="1946년">
+          <input type="radio" name="era" id="era-1952" aria-label="1952년">
+          <input type="radio" name="era" id="era-1955" aria-label="1955년">
+
+          <ol class="timeline">
+            <li>
+              <label for="era-origin">
+                <strong lang="ja">起源</strong>
+                <span class="era-title">베이징, 솬양러우</span>
+                <span class="era-desc">얇게 썬 양고기를 끓는 물에 살짝 담가 익혀 먹던 중국 베이징의 요리가 샤브샤브의 뿌리로 꼽힙니다.</span>
+              </label>
+            </li>
+            <li>
+              <label for="era-1946">
+                <strong>1946</strong>
+                <span class="era-title">교토, 소고기 미즈타키</span>
+                <span class="era-desc">교토의 음식점 주니단야(十二段家)에서 ‘소고기 미즈타키’라는 이름의 요리를 선보인 것이 원형으로 전해집니다.</span>
+              </label>
+            </li>
+            <li>
+              <label for="era-1952">
+                <strong>1952</strong>
+                <span class="era-title">오사카, 이름이 붙다</span>
+                <span class="era-desc">오사카 스에히로(スエヒロ)의 미야케 추이치가 ‘샤브샤브’라는 이름을 붙였습니다. 물수건을 헹구는 모습과 소리에서 떠올린 말이라고 합니다.</span>
+              </label>
+            </li>
+            <li>
+              <label for="era-1955">
+                <strong>1955</strong>
+                <span class="era-title">상표 등록, 전국으로</span>
+                <span class="era-desc">‘샤브샤브’가 상표로 등록되었고, 이후 일본 전역의 식탁으로 퍼져 나갔습니다.</span>
+              </label>
+            </li>
+          </ol>
+
+          <div class="era-stage" aria-hidden="true">
+            <figure class="era era-origin">
+              <!-- 실사 사진 자리: 지금은 놋쇠 냄비 일러스트이며, 실사 사진으로 바꾸는 방법은 style.css 의 .era-photo 주석을 보세요 -->
+              <div class="era-photo photo"></div>
+              <figcaption>가운데 기둥이 있는 전통 놋쇠 냄비</figcaption>
+            </figure>
+            <figure class="era era-1946">
+              <div class="era-art"><img src="images/era-1946.svg" alt=""></div>
+              <figcaption>1946, 교토 · 소고기 미즈타키</figcaption>
+            </figure>
+            <figure class="era era-1952">
+              <div class="era-art"><img src="images/era-1952.svg" alt=""></div>
+              <figcaption>1952, 오사카 · 물수건을 헹구는 소리에서</figcaption>
+            </figure>
+            <figure class="era era-1955">
+              <div class="era-art"><img src="images/era-1955.svg" alt=""></div>
+              <figcaption>1955, 상표 등록</figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 4. 참여형 페이지 이동 배너 (배너 전체가 링크) -->
+    <a class="banner photo" href="myshabu.html">
+      <img src="images/banner-myshabu.jpg" alt="">
+      <div class="banner-text">
+        <h2>당신의 냄비에는<br>무엇을 담을까요</h2>
+        <p>다섯 가지 재료를 골라 나만의 샤브샤브를 만들어 보세요.</p>
+        <span class="banner-link">MY SHABU 펼치기</span>
+      </div>
+      <p class="banner-vertical" lang="ja" aria-hidden="true">私の鍋</p>
+    </a>
+
+
+    <!-- 5. HOW TO 이동 영역 (영역 전체가 링크) -->
+    <section class="howto-teaser">
+      <a class="wrap teaser-link" href="howto.html">
+        <div class="teaser-text">
+          <h2>How to<br>Shabu-shabu</h2>
+          <p>
+            냄비를 채우는 다섯 가지 재료를 하나씩 살펴보고,
+            육수를 올려 고기를 흔들어 익힌 뒤 소스에 찍기까지.
+            네 단계면 집에서도 충분합니다.
+          </p>
+          <ul class="teaser-ingredients" aria-hidden="true">
+            <li><img src="images/beef.svg" alt=""></li>
+            <li><img src="images/bokchoy.svg" alt=""></li>
+            <li><img src="images/shiitake.svg" alt=""></li>
+            <li><img src="images/enoki.svg" alt=""></li>
+            <li><img src="images/tofu.svg" alt=""></li>
+          </ul>
+          <ol>
+            <li>육수 준비하기</li>
+            <li>채소와 버섯 넣기</li>
+            <li>고기 넣고 익히기</li>
+            <li>소스와 함께 즐기기</li>
+          </ol>
+          <span class="text-link">재료와 조리 방법 보기</span>
+        </div>
+        <div class="photo ratio-tall">
+          <img src="images/howto-preview.jpg" alt="샤브샤브 재료를 손질해 가지런히 담은 접시">
+        </div>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- 공통 푸터 (세 페이지 동일) -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-logo" href="index.html">Shabu Archive</a>
+        <p>샤브샤브의 역사와 재료, 조리법을 기록하는 작은 아카이브입니다.</p>
+      </div>
+      <nav class="footer-nav" aria-label="하단 메뉴">
+        <a href="index.html">MAIN</a>
+        <a href="howto.html">HOW TO</a>
+        <a href="myshabu.html">MY SHABU</a>
+      </nav>
+    </div>
+    <p class="wrap copyright">© 2026 Shabu Archive</p>
+  </footer>
+
+</body>
+</html>
